@@ -1,0 +1,700 @@
+{
+  "schema_version": "1.0",
+  "assessment_name": "DNB Uitbestedingsrisico Assessment — Anthropic Enterprise Services",
+  "last_updated": "2026-09-04",
+  "regulatory_framework": {
+    "primary": "DNB Uitbestedingsrisico Handreiking",
+    "secondary": [
+      "DORA (Verordening EU 2022/2554)",
+      "DNB Good Practice Informatiebeveiliging 2023",
+      "AVG/GDPR (Verordening EU 2016/679)",
+      "EBA Richtsnoeren voor uitbesteding (EBA/GL/2019/02)"
+    ],
+    "dora_applicable_from": "2025-01-17"
+  },
+  "provider": {
+    "name": "Anthropic PBC",
+    "service": "Claude Enterprise API",
+    "hq_country": "US",
+    "hq_state": "California",
+    "data_residency": "VS",
+    "governing_law": "Californisch recht (te verifiëren in enterprise contract)",
+    "trust_portal": "https://trust.anthropic.com"
+  },
+  "scoring_legend": {
+    "V":   "Voldoet — geen actie vereist",
+    "GV":  "Gedeeltelijk Voldoet — compenserende maatregel documenteren",
+    "VN":  "Voldoet Niet — remediatie of exitbeslissing vereist",
+    "OB":  "Onbekend — bewijs opvragen bij leverancier",
+    "NVT": "Niet Van Toepassing — motivatie documenteren"
+  },
+  "anthropic_baseline": {
+    "certifications": [
+      { "name": "SOC 2 Type I", "status": "geauditeerd", "scope": "security, availability, processing integrity" },
+      { "name": "SOC 2 Type II", "status": "geauditeerd", "scope": "security, availability, processing integrity" },
+      { "name": "ISO 27001:2022", "status": "gecertificeerd", "scope": "Information Security Management" },
+      { "name": "ISO/IEC 42001:2023", "status": "gecertificeerd", "scope": "AI Management Systems" },
+      { "name": "HIPAA", "status": "BAA beschikbaar", "scope": "healthcare data" }
+    ],
+    "dpa": {
+      "gdpr_compliant": true,
+      "sccs_included": true,
+      "breach_notification_hours": 48,
+      "data_deletion_days_on_termination": 30,
+      "audit_rights": "jaarlijks, 30 dagen vooraankondiging",
+      "sub_processor_objection_window_days": 10,
+      "sub_processor_notification": "schriftelijk vooraf",
+      "transfer_impact_assessments_supported": true
+    },
+    "sla_enterprise": {
+      "error_rate_target": "≤0.1%",
+      "threshold_usd_per_month": 10000,
+      "service_credits": true
+    },
+    "access_controls": {
+      "sso": true,
+      "scim": true,
+      "mfa": true,
+      "audit_logs": true,
+      "two_party_model_access": true
+    },
+    "data_residency": {
+      "current": "VS (primair)",
+      "multi_region_failover_planned": "Q1 2026",
+      "eu_region": false
+    }
+  },
+  "categories": [
+    {
+      "id": "CAT-01",
+      "name_nl": "Kritikaliteit & Bedrijfscontinuïteit",
+      "name_en": "Criticality & Business Continuity",
+      "dnb_criteria": [
+        {
+          "id": "CAT-01-C1",
+          "text_nl": "Is de uitbestede activiteit wezenlijk (materieel) voor de bedrijfsvoering?",
+          "source": "DNB Handreiking Uitbesteding §3.1; DORA art. 28(2)",
+          "weight": "hoog"
+        },
+        {
+          "id": "CAT-01-C2",
+          "text_nl": "Zijn RTO en RPO gedocumenteerd en getest voor de uitbestede dienst?",
+          "source": "DNB Good Practice IB 2023 — domein Processen; DORA art. 12",
+          "weight": "hoog"
+        },
+        {
+          "id": "CAT-01-C3",
+          "text_nl": "Is er aantoonbare BCP/DRP-testhistorie bij de leverancier?",
+          "source": "DNB Good Practice IB 2023 — domein Testen",
+          "weight": "midden"
+        },
+        {
+          "id": "CAT-01-C4",
+          "text_nl": "Beschikt de leverancier over gedocumenteerde multi-region failover capaciteit?",
+          "source": "DORA art. 12(1)(d)",
+          "weight": "hoog"
+        }
+      ],
+      "anthropic_evidence": [
+        {
+          "control": "SLA ≤0.1% error rate voor enterprise klanten",
+          "type": "contractueel",
+          "reference": "Enterprise SLA",
+          "verified": false
+        },
+        {
+          "control": "Service credits bij SLA-overtreding",
+          "type": "contractueel",
+          "reference": "Enterprise SLA",
+          "verified": false
+        },
+        {
+          "control": "SOC 2 Type II — availability trust services criteria",
+          "type": "certificering",
+          "reference": "SOC 2 Type II rapport",
+          "verified": false
+        },
+        {
+          "control": "Multi-region failover gepland voor Q1 2026",
+          "type": "gepland",
+          "reference": "Anthropic roadmap (te verifiëren)",
+          "verified": false
+        }
+      ],
+      "default_rating": "GV",
+      "default_rating_rationale_nl": "SLA en SOC 2 bieden basisbescherming, maar multi-region failover is nog niet operationeel. Single-region architectuur vormt een gedocumenteerd continuïteitsrisico tot Q1 2026.",
+      "gaps": [
+        {
+          "id": "GAP-01",
+          "description_nl": "Multi-region failover niet operationeel; gepland Q1 2026. Bij uitval in VS-regio is volledige dienst niet beschikbaar.",
+          "severity": "hoog",
+          "dora_relevant": true
+        },
+        {
+          "id": "GAP-02",
+          "description_nl": "RTO/RPO-doelstellingen van Anthropic niet gepubliceerd; dienen contractueel vastgelegd te worden.",
+          "severity": "midden",
+          "dora_relevant": true
+        }
+      ],
+      "mitigations": [
+        {
+          "description_nl": "Stel interim degraded-mode procedures op en documenteer fallback naar alternatieve AI-provider.",
+          "type": "procedureel",
+          "responsible": "instelling"
+        },
+        {
+          "description_nl": "Leg RTO/RPO-verplichtingen contractueel vast in enterprise agreement.",
+          "type": "contractueel",
+          "responsible": "gedeeld"
+        }
+      ]
+    },
+    {
+      "id": "CAT-02",
+      "name_nl": "Concentratierisico",
+      "name_en": "Concentration Risk",
+      "dnb_criteria": [
+        {
+          "id": "CAT-02-C1",
+          "text_nl": "Is er een gedocumenteerde exitstrategie inclusief substitutiebeoordeling?",
+          "source": "DNB Handreiking Uitbesteding §4.3; DORA art. 28(5)",
+          "weight": "hoog"
+        },
+        {
+          "id": "CAT-02-C2",
+          "text_nl": "Is technische portabiliteit (data-export, API-migratie) aangetoond?",
+          "source": "DORA art. 28(8)(d)",
+          "weight": "midden"
+        },
+        {
+          "id": "CAT-02-C3",
+          "text_nl": "Bestaat er afhankelijkheid van een enkelvoudige AI-leverancier voor kritieke processen?",
+          "source": "DNB Handreiking Uitbesteding §4.4 — concentratierisico",
+          "weight": "hoog"
+        }
+      ],
+      "anthropic_evidence": [
+        {
+          "control": "API-niveau portabiliteit — OpenAI-compatibele endpoints beschikbaar in markt",
+          "type": "technisch",
+          "reference": "Algemeen marktfeit; Anthropic API documentatie",
+          "verified": false
+        },
+        {
+          "control": "Datadeletie binnen 30 dagen na beëindiging contract",
+          "type": "contractueel",
+          "reference": "DPA §6",
+          "verified": false
+        }
+      ],
+      "default_rating": "GV",
+      "default_rating_rationale_nl": "Technische substitutiemogelijkheid bestaat (API-niveau), maar een formele exitstrategie en concentratierisicoanalyse ontbreken. DNB verwacht gedocumenteerde exitplanning bij materiële uitbesteding.",
+      "gaps": [
+        {
+          "id": "GAP-03",
+          "description_nl": "Geen gedocumenteerde exitstrategie aanwezig. DNB en DORA vereisen expliciete exitplanning inclusief transitieduur en kosten.",
+          "severity": "hoog",
+          "dora_relevant": true
+        },
+        {
+          "id": "GAP-04",
+          "description_nl": "Concentratierisicoanalyse voor afhankelijkheid van Anthropic als enkelvoudige AI-leverancier ontbreekt.",
+          "severity": "midden",
+          "dora_relevant": false
+        }
+      ],
+      "mitigations": [
+        {
+          "description_nl": "Stel exitplan op met gedocumenteerde transitiestappen, alternatieve leveranciers en verwachte migratieduur.",
+          "type": "procedureel",
+          "responsible": "instelling"
+        },
+        {
+          "description_nl": "Voer jaarlijkse concentratierisicoanalyse uit als onderdeel van leveranciersmonitoring.",
+          "type": "procedureel",
+          "responsible": "instelling"
+        }
+      ]
+    },
+    {
+      "id": "CAT-03",
+      "name_nl": "Juridisch & Regelgevingsrisico",
+      "name_en": "Legal & Regulatory Risk",
+      "dnb_criteria": [
+        {
+          "id": "CAT-03-C1",
+          "text_nl": "Bevat het contract expliciete toegangsrechten voor DNB en ECB als toezichthouder?",
+          "source": "DORA art. 30(3)(i); DNB Handreiking Uitbesteding §5",
+          "weight": "hoog"
+        },
+        {
+          "id": "CAT-03-C2",
+          "text_nl": "Is de rechtskeuze van het contract beoordeeld op toepasbaarheid voor Nederlandse financiële instellingen?",
+          "source": "DNB Handreiking Uitbesteding §5.2",
+          "weight": "midden"
+        },
+        {
+          "id": "CAT-03-C3",
+          "text_nl": "Voldoet het contract aan DORA-vereisten (art. 28–30) voor ICT-derde partijen?",
+          "source": "DORA art. 28–30 (van kracht 17-01-2025)",
+          "weight": "hoog"
+        },
+        {
+          "id": "CAT-03-C4",
+          "text_nl": "Is de uitbesteding gemeld bij DNB conform meldingsplicht?",
+          "source": "DNB Handreiking Uitbesteding §2; DORA art. 28(2)",
+          "weight": "hoog"
+        }
+      ],
+      "anthropic_evidence": [
+        {
+          "control": "DORA-conforme 48-uurs incidentmelding in DPA",
+          "type": "contractueel",
+          "reference": "DPA §5",
+          "verified": false
+        },
+        {
+          "control": "Standard Contractual Clauses (SCCs) opgenomen in DPA",
+          "type": "contractueel",
+          "reference": "DPA Bijlage A",
+          "verified": false
+        }
+      ],
+      "default_rating": "GV",
+      "default_rating_rationale_nl": "DORA incidentmelding is contractueel geborgd. Echter: toezichthouder-toegangsrechten voor DNB/ECB zijn niet bevestigd in het standaard enterprise contract, en de rechtskeuze (vermoedelijk Californisch recht) dient juridisch beoordeeld te worden.",
+      "gaps": [
+        {
+          "id": "GAP-05",
+          "description_nl": "Toezichthouder-toegangsrechten (DNB/ECB directe toegang tot systemen en documentatie) niet bevestigd in standaard enterprise contract.",
+          "severity": "hoog",
+          "dora_relevant": true
+        },
+        {
+          "id": "GAP-06",
+          "description_nl": "Rechtskeuze-clausule (vermoedelijk Californisch recht) dient juridisch beoordeeld te worden op handhavbaarheid in Nederland.",
+          "severity": "midden",
+          "dora_relevant": false
+        }
+      ],
+      "mitigations": [
+        {
+          "description_nl": "Verzoek addendum op enterprise contract met expliciete DNB/ECB-toezichthouder-toegangsclausule conform DORA art. 30(3)(i).",
+          "type": "contractueel",
+          "responsible": "gedeeld"
+        },
+        {
+          "description_nl": "Laat rechtskeuze-clausule beoordelen door externe juridisch adviseur gespecialiseerd in Nederlands financieel recht.",
+          "type": "procedureel",
+          "responsible": "instelling"
+        },
+        {
+          "description_nl": "Beoordeel meldingsplicht en meld de uitbesteding bij DNB indien sprake is van materiële uitbesteding.",
+          "type": "procedureel",
+          "responsible": "instelling"
+        }
+      ]
+    },
+    {
+      "id": "CAT-04",
+      "name_nl": "Operationeel Risico",
+      "name_en": "Operational Risk",
+      "dnb_criteria": [
+        {
+          "id": "CAT-04-C1",
+          "text_nl": "Biedt de leverancier aantoonbare continuïteit van dienstverlening met meetbare prestatie-indicatoren?",
+          "source": "DNB Good Practice IB 2023 — domein Processen",
+          "weight": "hoog"
+        },
+        {
+          "id": "CAT-04-C2",
+          "text_nl": "Zijn er waarborgen voor data-integriteit en beschikbaarheid?",
+          "source": "SOC 2 Trust Services Criteria; DNB IB 2023",
+          "weight": "hoog"
+        },
+        {
+          "id": "CAT-04-C3",
+          "text_nl": "Is er een change management proces bij de leverancier dat klanten tijdig informeert?",
+          "source": "DNB Good Practice IB 2023 — domein Processen",
+          "weight": "midden"
+        }
+      ],
+      "anthropic_evidence": [
+        {
+          "control": "SOC 2 Type II — dekt availability en processing integrity trust criteria",
+          "type": "certificering",
+          "reference": "SOC 2 Type II rapport",
+          "verified": false
+        },
+        {
+          "control": "Enterprise SLA: ≤0.1% error rate; service credits bij overtreding",
+          "type": "contractueel",
+          "reference": "Enterprise SLA",
+          "verified": false
+        },
+        {
+          "control": "Publieke statuspagina met real-time beschikbaarheidsinformatie",
+          "type": "technisch",
+          "reference": "status.anthropic.com",
+          "verified": false
+        }
+      ],
+      "default_rating": "V",
+      "default_rating_rationale_nl": "SOC 2 Type II biedt redelijke zekerheid over operationele controles. SLA met meetbare doelstellingen en service credits is sterk. Aanbeveling: verzoek het meest recente SOC 2 Type II rapport ter inzage.",
+      "gaps": [],
+      "mitigations": [
+        {
+          "description_nl": "Verzoek SOC 2 Type II rapport en controleer of de auditperiode het afgelopen boekjaar dekt.",
+          "type": "procedureel",
+          "responsible": "instelling"
+        }
+      ]
+    },
+    {
+      "id": "CAT-05",
+      "name_nl": "Gegevensbescherming & Privacy",
+      "name_en": "Data Protection & Privacy",
+      "dnb_criteria": [
+        {
+          "id": "CAT-05-C1",
+          "text_nl": "Is een AVG/GDPR-conforme verwerkersovereenkomst (DPA) gesloten?",
+          "source": "AVG art. 28; DNB Handreiking Uitbesteding §6",
+          "weight": "hoog"
+        },
+        {
+          "id": "CAT-05-C2",
+          "text_nl": "Zijn Standard Contractual Clauses (SCC's) van toepassing voor internationale dataoverdrachten?",
+          "source": "AVG art. 46; Schrems II (C-311/18)",
+          "weight": "hoog"
+        },
+        {
+          "id": "CAT-05-C3",
+          "text_nl": "Is een Transfer Impact Assessment (TIA) uitgevoerd voor dataverwerking buiten de EU/EER?",
+          "source": "EDPB aanbevelingen 01/2020",
+          "weight": "hoog"
+        },
+        {
+          "id": "CAT-05-C4",
+          "text_nl": "Is de sub-verwerkerssituatie transparant en gecontroleerd?",
+          "source": "AVG art. 28(4); DPA",
+          "weight": "midden"
+        },
+        {
+          "id": "CAT-05-C5",
+          "text_nl": "Zijn bewaartermijnen en verwijderingsprocedures contractueel vastgelegd?",
+          "source": "AVG art. 5(1)(e); DPA",
+          "weight": "midden"
+        }
+      ],
+      "anthropic_evidence": [
+        {
+          "control": "GDPR DPA met SCC's standaard in commerciële voorwaarden opgenomen",
+          "type": "contractueel",
+          "reference": "Anthropic DPA",
+          "verified": false
+        },
+        {
+          "control": "Datadeletie binnen 30 dagen na beëindiging contract",
+          "type": "contractueel",
+          "reference": "DPA §6",
+          "verified": false
+        },
+        {
+          "control": "Sub-verwerkers: schriftelijke overeenkomsten, 10 dagen bezwaartermijn, voorafgaande notificatie",
+          "type": "contractueel",
+          "reference": "DPA §4",
+          "verified": false
+        },
+        {
+          "control": "Transfer Impact Assessments ondersteund door Anthropic",
+          "type": "contractueel",
+          "reference": "DPA §7",
+          "verified": false
+        },
+        {
+          "control": "Geen verkoop of deling van klantgegevens (persoonsgegevens)",
+          "type": "contractueel",
+          "reference": "DPA §3",
+          "verified": false
+        }
+      ],
+      "default_rating": "GV",
+      "default_rating_rationale_nl": "DPA en SCC's zijn contractueel geborgd. Echter: gegevens worden in de VS verwerkt (niet in EU/EER). Een Transfer Impact Assessment (TIA) is vereist en dient intern gedocumenteerd te worden conform Schrems II-vereisten.",
+      "gaps": [
+        {
+          "id": "GAP-07",
+          "description_nl": "Gegevensverwerking vindt primair in de VS plaats. TIA is vereist conform EDPB-aanbevelingen; dient intern opgesteld en gedocumenteerd te worden.",
+          "severity": "hoog",
+          "dora_relevant": false
+        },
+        {
+          "id": "GAP-08",
+          "description_nl": "Geen EU/EER-regio beschikbaar. Indien dataresidentie-eisen gelden (bijv. vanuit interne policy), is alternatieve oplossing vereist.",
+          "severity": "midden",
+          "dora_relevant": false
+        }
+      ],
+      "mitigations": [
+        {
+          "description_nl": "Voer een Transfer Impact Assessment (TIA) uit en documenteer aanvullende maatregelen (bijv. pseudonimisatie van prompts) vóór ingebruikname.",
+          "type": "procedureel",
+          "responsible": "instelling"
+        },
+        {
+          "description_nl": "Beoordeel welke categorieën persoonsgegevens worden verwerkt in prompts en beperk dit contractueel of technisch.",
+          "type": "technisch",
+          "responsible": "instelling"
+        }
+      ]
+    },
+    {
+      "id": "CAT-06",
+      "name_nl": "Governance & Beheersing",
+      "name_en": "Governance & Control",
+      "dnb_criteria": [
+        {
+          "id": "CAT-06-C1",
+          "text_nl": "Zijn er formele auditrechten over de leverancier en diens sub-verwerkers?",
+          "source": "DNB Handreiking Uitbesteding §5; DORA art. 30(3)(h)",
+          "weight": "hoog"
+        },
+        {
+          "id": "CAT-06-C2",
+          "text_nl": "Is er periodieke SLA-rapportage en leveranciersmonitoring ingericht?",
+          "source": "DNB Good Practice IB 2023 — domein Governance",
+          "weight": "midden"
+        },
+        {
+          "id": "CAT-06-C3",
+          "text_nl": "Zijn escalatieprocedures en contactpersonen bij de leverancier vastgelegd?",
+          "source": "DNB Good Practice IB 2023 — domein Processen",
+          "weight": "midden"
+        },
+        {
+          "id": "CAT-06-C4",
+          "text_nl": "Is er een exitstrategie met gedocumenteerde overgangsperiode?",
+          "source": "DORA art. 28(5)(f)",
+          "weight": "hoog"
+        }
+      ],
+      "anthropic_evidence": [
+        {
+          "control": "Jaarlijkse auditrechten (30 dagen vooraankondiging) in DPA",
+          "type": "contractueel",
+          "reference": "DPA §8",
+          "verified": false
+        },
+        {
+          "control": "Service credits bij SLA-overtreding als financiële prikkel",
+          "type": "contractueel",
+          "reference": "Enterprise SLA",
+          "verified": false
+        },
+        {
+          "control": "48-uurs breach notification voor tijdige escalatie",
+          "type": "contractueel",
+          "reference": "DPA §5",
+          "verified": false
+        }
+      ],
+      "default_rating": "GV",
+      "default_rating_rationale_nl": "Jaarlijkse auditrechten bestaan, maar het standaard auditrecht verwijst naar derde-partij audits (SOC 2). Direct on-site auditrecht door de instelling zelf is niet bevestigd voor het standaard enterprise tier. Exitstrategie ontbreekt.",
+      "gaps": [
+        {
+          "id": "GAP-09",
+          "description_nl": "Direct auditrecht (buiten SOC 2) door de instelling zelf is niet bevestigd in standaard enterprise contract.",
+          "severity": "midden",
+          "dora_relevant": true
+        },
+        {
+          "id": "GAP-10",
+          "description_nl": "Exitstrategie met gedocumenteerde overgangsperiode ontbreekt (zie ook CAT-02).",
+          "severity": "hoog",
+          "dora_relevant": true
+        }
+      ],
+      "mitigations": [
+        {
+          "description_nl": "Verzoek bevestiging van direct auditrecht of accepteer SOC 2 Type II als equivalente assurance met gedocumenteerde motivatie.",
+          "type": "contractueel",
+          "responsible": "gedeeld"
+        },
+        {
+          "description_nl": "Stel leveranciersmonitoringsproces in met kwartaallijkse review van beschikbaarheid, incidenten en certificeringsstatus.",
+          "type": "procedureel",
+          "responsible": "instelling"
+        }
+      ]
+    },
+    {
+      "id": "CAT-07",
+      "name_nl": "Informatiebeveiliging",
+      "name_en": "Information Security",
+      "dnb_criteria": [
+        {
+          "id": "CAT-07-C1",
+          "text_nl": "Voldoet de leverancier aan de 58 controls van DNB Good Practice IB 2023 (7 domeinen)?",
+          "source": "DNB Good Practice IB 2023",
+          "weight": "hoog",
+          "domains": ["Governance", "Organisatie", "Mensen", "Processen", "Technologie", "Faciliteiten", "Testen"]
+        },
+        {
+          "id": "CAT-07-C2",
+          "text_nl": "Is ISO 27001-certificering actueel en van toepassing op de geleverde dienst?",
+          "source": "ISO/IEC 27001:2022",
+          "weight": "hoog"
+        },
+        {
+          "id": "CAT-07-C3",
+          "text_nl": "Zijn toegangscontroles (MFA, SSO, RBAC) aantoonbaar geïmplementeerd?",
+          "source": "DNB Good Practice IB 2023 — domein Technologie",
+          "weight": "hoog"
+        },
+        {
+          "id": "CAT-07-C4",
+          "text_nl": "Is er aantoonbaar vulnerability management en periodieke penetratietesting?",
+          "source": "DNB Good Practice IB 2023 — domein Testen",
+          "weight": "midden"
+        }
+      ],
+      "anthropic_evidence": [
+        {
+          "control": "ISO 27001:2022 certificering",
+          "type": "certificering",
+          "reference": "ISO 27001:2022 certificaat",
+          "verified": false
+        },
+        {
+          "control": "ISO/IEC 42001:2023 certificering (AI-specifiek)",
+          "type": "certificering",
+          "reference": "ISO 42001 certificaat",
+          "verified": false
+        },
+        {
+          "control": "SOC 2 Type II — omvat security trust services criteria",
+          "type": "certificering",
+          "reference": "SOC 2 Type II rapport",
+          "verified": false
+        },
+        {
+          "control": "MFA verplicht voor alle kritieke toegang",
+          "type": "technisch",
+          "reference": "Anthropic Security Documentation",
+          "verified": false
+        },
+        {
+          "control": "SSO en SCIM voor enterprise identity management",
+          "type": "technisch",
+          "reference": "Enterprise feature set",
+          "verified": false
+        },
+        {
+          "control": "Audit logs voor klanten beschikbaar",
+          "type": "technisch",
+          "reference": "Enterprise feature set",
+          "verified": false
+        },
+        {
+          "control": "Red teaming en adversarial testing van modellen",
+          "type": "technisch",
+          "reference": "Anthropic Safety publicaties",
+          "verified": false
+        },
+        {
+          "control": "Two-party controls voor modeltoegang",
+          "type": "technisch",
+          "reference": "Anthropic Security Documentation",
+          "verified": false
+        }
+      ],
+      "default_rating": "V",
+      "default_rating_rationale_nl": "ISO 27001:2022 en SOC 2 Type II bieden sterke dekking voor de meeste DNB IB 2023-domeinen. Technische controls (MFA, SSO, audit logs) zijn enterprise-standaard. Expliciete mapping op de 58 DNB IB 2023 controls kan worden opgevraagd bij Anthropic.",
+      "gaps": [
+        {
+          "id": "GAP-11",
+          "description_nl": "Expliciete mapping van Anthropic controls op DNB Good Practice IB 2023 (58 controls, 7 domeinen) is niet publiek beschikbaar.",
+          "severity": "laag",
+          "dora_relevant": false
+        }
+      ],
+      "mitigations": [
+        {
+          "description_nl": "Verzoek Anthropic om een control mapping op DNB Good Practice IB 2023, of voer deze mapping zelf uit op basis van het SOC 2-rapport en ISO 27001-certificaat.",
+          "type": "procedureel",
+          "responsible": "gedeeld"
+        },
+        {
+          "description_nl": "Controleer geldigheid en scope van ISO 27001-certificaat via Anthropic Trust Portal.",
+          "type": "procedureel",
+          "responsible": "instelling"
+        }
+      ]
+    },
+    {
+      "id": "CAT-08",
+      "name_nl": "Incidentbeheer",
+      "name_en": "Incident Management",
+      "dnb_criteria": [
+        {
+          "id": "CAT-08-C1",
+          "text_nl": "Voldoet de leverancier aan DORA-vereisten voor ICT-incidentrapportage (48-uurs notificatie)?",
+          "source": "DORA art. 19–23 (van kracht 17-01-2025)",
+          "weight": "hoog"
+        },
+        {
+          "id": "CAT-08-C2",
+          "text_nl": "Is ICT-incidentclassificatie conform DORA-drempelwaarden afgesproken?",
+          "source": "DORA art. 18; RTS incidentclassificatie",
+          "weight": "hoog"
+        },
+        {
+          "id": "CAT-08-C3",
+          "text_nl": "Zijn interne escalatieprocedures ingericht die leveranciersnotificaties koppelen aan DNB-rapportageproces?",
+          "source": "DORA art. 19; DNB Good Practice IB 2023 — domein Processen",
+          "weight": "midden"
+        },
+        {
+          "id": "CAT-08-C4",
+          "text_nl": "Zijn herstelplannen en post-incident reviews aantoonbaar?",
+          "source": "DNB Good Practice IB 2023 — domein Testen",
+          "weight": "midden"
+        }
+      ],
+      "anthropic_evidence": [
+        {
+          "control": "48-uurs breach notification in DPA",
+          "type": "contractueel",
+          "reference": "DPA §5",
+          "verified": false
+        },
+        {
+          "control": "Publieke statuspagina met incidentcommunicatie",
+          "type": "technisch",
+          "reference": "status.anthropic.com",
+          "verified": false
+        },
+        {
+          "control": "SOC 2 Type II — incident response controls opgenomen",
+          "type": "certificering",
+          "reference": "SOC 2 Type II rapport",
+          "verified": false
+        }
+      ],
+      "default_rating": "V",
+      "default_rating_rationale_nl": "48-uurs breach notification is contractueel vastgelegd en sluit aan op DORA-vereisten. Aandachtspunt: interne procedures dienen Anthropic-notificaties te routeren naar het interne DORA-rapportageproces richting DNB.",
+      "gaps": [],
+      "mitigations": [
+        {
+          "description_nl": "Stel intern incidentresponsplaybook op dat Anthropic-notificaties vertaalt naar DORA-rapportageverplichtingen richting DNB.",
+          "type": "procedureel",
+          "responsible": "instelling"
+        },
+        {
+          "description_nl": "Verzoek Anthropic om ICT-incidentclassificatiemethodiek conform DORA RTS te documenteren.",
+          "type": "contractueel",
+          "responsible": "gedeeld"
+        }
+      ]
+    }
+  ]
+}
